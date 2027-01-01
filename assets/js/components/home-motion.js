@@ -30,24 +30,37 @@ export function initCountUp(nodes) {
   const { gsap } = motion;
 
   nodes.forEach((node) => {
-    const target = Number(node.textContent.replace(/\D/g, ''));
+    const finalText = node.textContent;
+    const target = Number(finalText.replace(/\D/g, ''));
     if (!Number.isFinite(target) || target <= 0) return;
 
-    const counter = { value: 0 };
+    // Le chiffre final reste en place, invisible : il fixe la largeur quelle que soit
+    // la police (chargée ou non). Le compteur s'affiche par-dessus, sans rien décaler.
+    // Les lecteurs d'écran lisent uniquement la valeur finale.
+    const ghost = document.createElement('span');
+    ghost.className = 'count-up__ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = finalText;
 
+    const live = document.createElement('span');
+    live.className = 'count-up__live';
+    live.setAttribute('aria-hidden', 'true');
+    live.textContent = '0';
+
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = finalText;
+
+    node.replaceChildren(ghost, live, spoken);
+
+    const counter = { value: 0 };
     gsap.to(counter, {
       value: target,
       duration: 1.4,
       ease: 'power2.out',
       scrollTrigger: { trigger: node, start: 'top 85%', once: true },
-      // Au démarrage (polices chargées), réserve la largeur du chiffre final :
-      // le texte autour ne se recompose pas et ne déborde pas pendant le comptage.
-      onStart: () => {
-        node.style.minWidth = `${node.getBoundingClientRect().width}px`;
-        node.textContent = '0';
-      },
-      onUpdate: () => { node.textContent = Math.round(counter.value).toLocaleString('fr-FR'); },
-      onComplete: () => { node.textContent = target.toLocaleString('fr-FR'); },
+      onUpdate: () => { live.textContent = Math.round(counter.value).toLocaleString('fr-FR'); },
+      onComplete: () => { live.textContent = finalText; },
     });
   });
 }

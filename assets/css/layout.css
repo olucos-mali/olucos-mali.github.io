@@ -80,30 +80,79 @@
 /* ---- Bouton menu (mobile) ---- */
 .nav-toggle {
   display: none;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(-1 * var(--space-2));
+  padding: 0;
   background: none;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
+  border: 0;
+  border-radius: 50%;
   color: var(--teal-900);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .js .nav-toggle {
-  display: inline-flex;
+  display: grid;
 }
 
-.nav-toggle__close,
-.nav-toggle[aria-expanded="true"] .nav-toggle__open {
-  display: none;
+.nav-toggle:active {
+  background: var(--teal-50);
 }
 
-.nav-toggle[aria-expanded="true"] .nav-toggle__close {
+/* Trois traits du plus long au plus court, calés à droite.
+   À l'ouverture : celui du milieu s'efface, les deux autres se croisent en X. */
+.nav-toggle__bars {
+  position: relative;
   display: block;
+  width: 24px;
+  height: 16px;
+}
+
+.nav-toggle__bars span {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: top 200ms var(--ease-out) 120ms,
+              width 200ms var(--ease-out) 120ms,
+              transform 280ms var(--ease-out),
+              opacity 160ms var(--ease-out) 120ms;
+}
+
+.nav-toggle__bars span:nth-child(1) { top: 0;    width: 24px; }
+.nav-toggle__bars span:nth-child(2) { top: 7px;  width: 17px; }
+.nav-toggle__bars span:nth-child(3) { top: 14px; width: 10px; }
+
+/* Survol (souris) : les traits s'alignent sur la même longueur */
+@media (hover: hover) {
+  .nav-toggle:hover .nav-toggle__bars span {
+    width: 24px;
+    transition-delay: 0ms;
+  }
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span {
+  top: 7px;
+  width: 24px;
+  transition: top 200ms var(--ease-out),
+              width 200ms var(--ease-out),
+              transform 280ms var(--ease-out) 160ms,
+              opacity 120ms var(--ease-out);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(3) {
+  transform: rotate(-45deg);
 }
 
 /* ---- Navigation : mobile (panneau plein écran) ---- */
@@ -159,8 +208,6 @@
   display: grid;
   gap: var(--space-1);
   padding: 0 0 var(--space-3) var(--space-4);
-  border-left: 2px solid var(--teal-100);
-  margin-left: var(--space-1);
 }
 
 .js .site-nav__trigger[aria-expanded="false"] + .site-nav__submenu {
@@ -216,7 +263,6 @@
     overscroll-behavior: contain;
     padding: var(--space-4) var(--gutter) var(--space-7);
     background: var(--paper);
-    border-top: 1px solid var(--line);
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
@@ -235,6 +281,18 @@
 
   .site-nav__list > li + li {
     border-top: 1px solid var(--line);
+  }
+
+  .site-nav__link {
+    min-height: 56px;
+    font-size: var(--text-xl);
+    letter-spacing: -0.01em;
+  }
+
+  /* Menu ouvert : l'en-tête se fond dans le panneau */
+  body[data-nav-open] .site-header {
+    border-bottom-color: transparent;
+    box-shadow: none;
   }
 
   body[data-nav-open] {
@@ -463,20 +521,53 @@
   gap: var(--space-5);
 }
 
-/* Mobile : le bloc de marque du pied de page au centre */
-@media (max-width: 47.99rem) {
-  .site-footer__brand {
-    justify-items: center;
-    text-align: center;
+/* Mobile : tout aligné à gauche, blocs séparés par un filet.
+   Les deux premières rubriques côte à côte ; « S'engager » en pleine largeur,
+   ses trois liens sur une ligne, pour ne pas laisser de colonne vide. */
+@media (max-width: 39.99rem) {
+  .site-footer__inner {
+    gap: 0;
+    padding-block: var(--space-7) 0;
   }
 
-  .site-footer__social {
-    justify-content: center;
+  .site-footer__brand,
+  .site-footer__nav,
+  .site-footer__contact {
+    padding-block: var(--space-6);
+  }
+
+  .site-footer__brand {
+    padding-top: 0;
+  }
+
+  .site-footer__nav,
+  .site-footer__contact {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .site-footer__nav {
+    column-gap: var(--space-4);
+    row-gap: var(--space-5);
+  }
+
+  .site-footer__nav > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__nav > :last-child ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
   }
 
   .site-footer__legal {
-    justify-content: center;
-    text-align: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .site-footer__legal ul {
+    flex-wrap: wrap;
   }
 }
 

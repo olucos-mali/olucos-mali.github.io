@@ -69,9 +69,8 @@
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <svg class="icon nav-toggle__open" aria-hidden="true"><use href="/assets/images/icons.svg#i-menu"/></svg>
-        <svg class="icon nav-toggle__close" aria-hidden="true"><use href="/assets/images/icons.svg#i-x"/></svg>
-        <span class="nav-toggle__label">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle__label visually-hidden">Menu</span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
@@ -176,6 +175,7 @@
         </div>
         <ul class="stats" role="list">
           <li class="stat">
+            <svg class="stat__mark" viewBox="392 18 124 127" aria-hidden="true" focusable="false"><circle class="stat__mark-teal" cx="427" cy="26" r="5.5" style="--dx:-18px;--dy:52px;--delay:28ms"/><circle class="stat__mark-teal" cx="472.5" cy="39" r="5.5" style="--dx:-45px;--dy:-25px;--delay:170ms"/><circle class="stat__mark-teal" cx="448.5" cy="43.5" r="5.5" style="--dx:-68px;--dy:15px;--delay:57ms"/><circle class="stat__mark-teal" cx="466.5" cy="54" r="5.5" style="--dx:-46px;--dy:-19px;--delay:152ms"/><circle class="stat__mark-teal" cx="478" cy="64.5" r="5.5" style="--dx:-43px;--dy:-47px;--delay:194ms"/><circle class="stat__mark-teal" cx="499" cy="66.5" r="5.5" style="--dx:-59px;--dy:-30px;--delay:271ms"/><circle class="stat__mark-teal" cx="491" cy="77" r="5.5" style="--dx:-30px;--dy:46px;--delay:239ms"/><circle class="stat__mark-teal" cx="479.5" cy="92.5" r="5.5" style="--dx:-55px;--dy:-12px;--delay:230ms"/><circle class="stat__mark-teal" cx="499.5" cy="94" r="5.5" style="--dx:-23px;--dy:-41px;--delay:289ms"/><circle class="stat__mark-teal" cx="466" cy="105.5" r="5.5" style="--dx:-26px;--dy:-32px;--delay:140ms"/><circle class="stat__mark-teal" cx="473.5" cy="124" r="5.5" style="--dx:-51px;--dy:-13px;--delay:182ms"/><circle class="stat__mark-teal" cx="428.5" cy="137.5" r="5.5" style="--dx:-35px;--dy:7px;--delay:43ms"/><circle class="stat__mark-olive" cx="400.5" cy="28" r="5.5" style="--dx:-20px;--dy:53px;--delay:26ms"/><circle class="stat__mark-olive" cx="456" cy="29" r="5.5" style="--dx:-43px;--dy:43px;--delay:100ms"/><circle class="stat__mark-olive" cx="485" cy="52" r="5.5" style="--dx:-24px;--dy:45px;--delay:251ms"/><circle class="stat__mark-olive" cx="460.5" cy="67.5" r="3.15" style="--dx:-20px;--dy:68px;--delay:103ms"/><circle class="stat__mark-olive" cx="470.5" cy="76.5" r="3.15" style="--dx:-12px;--dy:34px;--delay:152ms"/><circle class="stat__mark-olive" cx="508.5" cy="79" r="5.5" style="--dx:-30px;--dy:20px;--delay:300ms"/><circle class="stat__mark-olive" cx="462" cy="88.5" r="3.15" style="--dx:-20px;--dy:32px;--delay:117ms"/><circle class="stat__mark-olive" cx="484.5" cy="109.5" r="5.5" style="--dx:-36px;--dy:-28px;--delay:247ms"/><circle class="stat__mark-olive" cx="399.5" cy="137" r="5.5" style="--dx:-35px;--dy:19px;--delay:23ms"/><circle class="stat__mark-olive" cx="457" cy="137" r="5.5" style="--dx:-50px;--dy:-11px;--delay:115ms"/></svg>
             <div class="stat__top">
               <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="/assets/images/icons.svg#i-sprout"/></svg></span>
               <div class="stat__text">
@@ -185,9 +185,11 @@
             </div>
             <a class="stat__link" href="/projets/#ma-planete-verte">
               <span class="stat__link-text">Ma Planète Verte</span>
+              <span class="stat__link-icon" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons.svg#i-arrow-right"/></svg></span>
             </a>
           </li>
           <li class="stat">
+            <svg class="stat__mark" viewBox="392 18 124 127" aria-hidden="true" focusable="false"><circle class="stat__mark-teal" cx="427" cy="26" r="5.5" style="--dx:-18px;--dy:52px;--delay:28ms"/><circle class="stat__mark-teal" cx="472.5" cy="39" r="5.5" style="--dx:-45px;--dy:-25px;--delay:170ms"/><circle class="stat__mark-teal" cx="448.5" cy="43.5" r="5.5" style="--dx:-68px;--dy:15px;--delay:57ms"/><circle class="stat__mark-teal" cx="466.5" cy="54" r="5.5" style="--dx:-46px;--dy:-19px;--delay:152ms"/><circle class="stat__mark-teal" cx="478" cy="64.5" r="5.5" style="--dx:-43px;--dy:-47px;--delay:194ms"/><circle class="stat__mark-teal" cx="499" cy="66.5" r="5.5" style="--dx:-59px;--dy:-30px;--delay:271ms"/><circle class="stat__mark-teal" cx="491" cy="77" r="5.5" style="--dx:-30px;--dy:46px;--delay:239ms"/><circle class="stat__mark-teal" cx="479.5" cy="92.5" r="5.5" style="--dx:-55px;--dy:-12px;--delay:230ms"/><circle class="stat__mark-teal" cx="499.5" cy="94" r="5.5" style="--dx:-23px;--dy:-41px;--delay:289ms"/><circle class="stat__mark-teal" cx="466" cy="105.5" r="5.5" style="--dx:-26px;--dy:-32px;--delay:140ms"/><circle class="stat__mark-teal" cx="473.5" cy="124" r="5.5" style="--dx:-51px;--dy:-13px;--delay:182ms"/><circle class="stat__mark-teal" cx="428.5" cy="137.5" r="5.5" style="--dx:-35px;--dy:7px;--delay:43ms"/><circle class="stat__mark-olive" cx="400.5" cy="28" r="5.5" style="--dx:-20px;--dy:53px;--delay:26ms"/><circle class="stat__mark-olive" cx="456" cy="29" r="5.5" style="--dx:-43px;--dy:43px;--delay:100ms"/><circle class="stat__mark-olive" cx="485" cy="52" r="5.5" style="--dx:-24px;--dy:45px;--delay:251ms"/><circle class="stat__mark-olive" cx="460.5" cy="67.5" r="3.15" style="--dx:-20px;--dy:68px;--delay:103ms"/><circle class="stat__mark-olive" cx="470.5" cy="76.5" r="3.15" style="--dx:-12px;--dy:34px;--delay:152ms"/><circle class="stat__mark-olive" cx="508.5" cy="79" r="5.5" style="--dx:-30px;--dy:20px;--delay:300ms"/><circle class="stat__mark-olive" cx="462" cy="88.5" r="3.15" style="--dx:-20px;--dy:32px;--delay:117ms"/><circle class="stat__mark-olive" cx="484.5" cy="109.5" r="5.5" style="--dx:-36px;--dy:-28px;--delay:247ms"/><circle class="stat__mark-olive" cx="399.5" cy="137" r="5.5" style="--dx:-35px;--dy:19px;--delay:23ms"/><circle class="stat__mark-olive" cx="457" cy="137" r="5.5" style="--dx:-50px;--dy:-11px;--delay:115ms"/></svg>
             <div class="stat__top">
               <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="/assets/images/icons.svg#i-graduation-cap"/></svg></span>
               <div class="stat__text">
@@ -197,9 +199,11 @@
             </div>
             <a class="stat__link" href="/projets/#club-demandeurs-emploi">
               <span class="stat__link-text">Club pour les demandeurs d'emploi</span>
+              <span class="stat__link-icon" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons.svg#i-arrow-right"/></svg></span>
             </a>
           </li>
           <li class="stat">
+            <svg class="stat__mark" viewBox="392 18 124 127" aria-hidden="true" focusable="false"><circle class="stat__mark-teal" cx="427" cy="26" r="5.5" style="--dx:-18px;--dy:52px;--delay:28ms"/><circle class="stat__mark-teal" cx="472.5" cy="39" r="5.5" style="--dx:-45px;--dy:-25px;--delay:170ms"/><circle class="stat__mark-teal" cx="448.5" cy="43.5" r="5.5" style="--dx:-68px;--dy:15px;--delay:57ms"/><circle class="stat__mark-teal" cx="466.5" cy="54" r="5.5" style="--dx:-46px;--dy:-19px;--delay:152ms"/><circle class="stat__mark-teal" cx="478" cy="64.5" r="5.5" style="--dx:-43px;--dy:-47px;--delay:194ms"/><circle class="stat__mark-teal" cx="499" cy="66.5" r="5.5" style="--dx:-59px;--dy:-30px;--delay:271ms"/><circle class="stat__mark-teal" cx="491" cy="77" r="5.5" style="--dx:-30px;--dy:46px;--delay:239ms"/><circle class="stat__mark-teal" cx="479.5" cy="92.5" r="5.5" style="--dx:-55px;--dy:-12px;--delay:230ms"/><circle class="stat__mark-teal" cx="499.5" cy="94" r="5.5" style="--dx:-23px;--dy:-41px;--delay:289ms"/><circle class="stat__mark-teal" cx="466" cy="105.5" r="5.5" style="--dx:-26px;--dy:-32px;--delay:140ms"/><circle class="stat__mark-teal" cx="473.5" cy="124" r="5.5" style="--dx:-51px;--dy:-13px;--delay:182ms"/><circle class="stat__mark-teal" cx="428.5" cy="137.5" r="5.5" style="--dx:-35px;--dy:7px;--delay:43ms"/><circle class="stat__mark-olive" cx="400.5" cy="28" r="5.5" style="--dx:-20px;--dy:53px;--delay:26ms"/><circle class="stat__mark-olive" cx="456" cy="29" r="5.5" style="--dx:-43px;--dy:43px;--delay:100ms"/><circle class="stat__mark-olive" cx="485" cy="52" r="5.5" style="--dx:-24px;--dy:45px;--delay:251ms"/><circle class="stat__mark-olive" cx="460.5" cy="67.5" r="3.15" style="--dx:-20px;--dy:68px;--delay:103ms"/><circle class="stat__mark-olive" cx="470.5" cy="76.5" r="3.15" style="--dx:-12px;--dy:34px;--delay:152ms"/><circle class="stat__mark-olive" cx="508.5" cy="79" r="5.5" style="--dx:-30px;--dy:20px;--delay:300ms"/><circle class="stat__mark-olive" cx="462" cy="88.5" r="3.15" style="--dx:-20px;--dy:32px;--delay:117ms"/><circle class="stat__mark-olive" cx="484.5" cy="109.5" r="5.5" style="--dx:-36px;--dy:-28px;--delay:247ms"/><circle class="stat__mark-olive" cx="399.5" cy="137" r="5.5" style="--dx:-35px;--dy:19px;--delay:23ms"/><circle class="stat__mark-olive" cx="457" cy="137" r="5.5" style="--dx:-50px;--dy:-11px;--delay:115ms"/></svg>
             <div class="stat__top">
               <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="/assets/images/icons.svg#i-megaphone"/></svg></span>
               <div class="stat__text">
@@ -209,6 +213,7 @@
             </div>
             <a class="stat__link" href="/projets/#sinignesigi-baara-caravane">
               <span class="stat__link-text">Caravane Sinignesigi Baara</span>
+              <span class="stat__link-icon" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons.svg#i-arrow-right"/></svg></span>
             </a>
           </li>
         </ul>

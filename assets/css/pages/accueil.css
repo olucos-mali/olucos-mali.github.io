@@ -348,7 +348,7 @@
 
 .stats {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 /* Carte surélevée : icône + texte en tête, lien en pied (gabarit de la maquette) */
@@ -358,8 +358,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-5);
-  padding: var(--space-5);
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--paper);
@@ -386,55 +386,99 @@
   transition-delay: 240ms;
 }
 
+/* Finition : les 22 points du logo, à l'identique (un point = une personne :
+   des individus qui se rassemblent et avancent ensemble, « Unissons nos forces »).
+   À l'apparition des cartes, les points se rassemblent, carte après carte. */
+.stat__mark {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 0;
+  width: 2.75rem;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stat__mark-teal { fill: var(--teal-600); }
+.stat__mark-olive { fill: var(--olive-600); }
+
+.js .stat__mark circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.js .stats:not(.is-in) .stat__mark circle {
+  opacity: 0;
+}
+
+.js .stats.is-in .stat__mark circle {
+  animation: gather 1000ms var(--ease-out) calc(var(--delay, 0ms) + var(--card-delay, 300ms)) both;
+}
+
+.stat:nth-child(2) { --card-delay: 450ms; }
+.stat:nth-child(3) { --card-delay: 600ms; }
+
 .stat__top {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .stat__text {
   display: grid;
   gap: var(--space-1);
-  padding-top: var(--space-1);
+  padding-top: 2px;
 }
 
 .stat__icon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--teal-50);
   color: var(--teal-600);
 }
 
 .stat__icon .icon {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
-/* Compteur animé : largeur finale réservée (voir home-motion.js) pour que le texte ne bouge pas */
+/* Compteur animé (voir home-motion.js) : le chiffre final, invisible, réserve la place ;
+   le compteur se superpose, calé à droite. Rien autour ne bouge pendant le comptage. */
 .stat__value [data-count-up] {
+  position: relative;
   display: inline-block;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.count-up__ghost {
+  visibility: hidden;
+}
+
+.count-up__live {
+  position: absolute;
+  inset: 0;
   text-align: right;
 }
 
 .stat__value {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-lg);
-  line-height: 1.35;
+  font-size: var(--text-base);
+  line-height: 1.3;
   color: var(--ink);
 }
 
 .stat__label {
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
@@ -449,6 +493,31 @@
   font-weight: 600;
   font-size: var(--text-sm);
   color: var(--ink);
+  padding-right: 3.5rem; /* place réservée au symbole du coin */
+}
+
+/* Pastille flèche après le lien */
+.stat__link-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--teal-600);
+  color: var(--color-on-primary);
+  transition: background var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.stat__link-icon .icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.stat__link:hover .stat__link-icon {
+  background: var(--teal-700);
+  transform: translateX(3px);
 }
 
 .stat__link-text {
@@ -466,20 +535,51 @@
 @media (min-width: 48rem) {
   .stats {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 }
 
-/* Bureau : les trois résultats sur une ligne, comme la maquette */
+/* Bureau : les trois résultats sur une ligne, en cartes plus serrées */
 @media (min-width: 64rem) {
   .stats {
     grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
   }
-}
 
-@media (min-width: 64rem) {
-  .stats {
-    grid-template-columns: repeat(3, 1fr);
+  .stat {
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4) var(--space-1);
+  }
+
+  .stat__icon {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .stat__icon .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .stat__label {
+    line-height: 1.45;
+  }
+
+  /* Détails plus discrets sur grand écran */
+  .stat__mark {
+    right: var(--space-3);
+    bottom: var(--space-2);
+    width: 2.25rem;
+  }
+
+  .stat__link-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .stat__link-icon .icon {
+    width: 0.625rem;
+    height: 0.625rem;
   }
 }
 
@@ -930,6 +1030,7 @@
 }
 
 .domain-card__media {
+  position: relative;
   margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-1);
 }
 
@@ -942,11 +1043,18 @@
   object-position: 70% 20%;
 }
 
+/* Légende : petite pastille claire posée sur la photo (en bas sur mobile, en haut sur grand écran) */
 .domain-card__caption {
-  padding: var(--space-2) var(--space-5) 0;
+  position: absolute;
+  inset: auto auto var(--space-3) var(--space-3);
+  z-index: 1;
+  max-width: calc(100% - 2 * var(--space-3));
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
   font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--color-on-dark-muted);
+  line-height: 1.4;
+  color: var(--ink-muted);
 }
 
 .domain-card--featured .domain-card__title {

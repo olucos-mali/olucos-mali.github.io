@@ -4,8 +4,8 @@ import { el, icon } from '../utils/dom.js';
 const FEATURED = 'prevention';
 
 /**
- * Photo du domaine phare. La légende dit exactement ce que montre l'image
- * (le message d'Olucos Mali lors d'une journée AGRI-BOOST), sans la faire passer pour autre chose.
+ * Photo du domaine phare. La légende, courte, situe la photo (journée AGRI-BOOST) ;
+ * le texte alternatif reprend le message du kakémono.
  */
 const FEATURED_PHOTO = {
   name: 'agriboost-intervenant',
@@ -15,7 +15,7 @@ const FEATURED_PHOTO = {
   /* Grand écran : carte verticale, recadrage dédié (net, agrandi proprement en 2x depuis l'original) */
   portrait: { name: 'agriboost-intervenant-portrait', widths: [480, 960] },
   alt: "Un intervenant prend la parole devant le kakémono d'Olucos Mali « Nous agissons pour un Mali sans stupéfiants ».",
-  caption: 'Le message d\'Olucos Mali, « Nous agissons pour un Mali sans stupéfiants », lors de la journée AGRI-BOOST du 10 octobre 2026.',
+  caption: 'Journée AGRI-BOOST du 10 octobre 2026.',
 };
 
 /** Ordre d'affichage sur l'accueil : le domaine phare d'abord (ordre de lecture = ordre visuel), puis par familles. */
