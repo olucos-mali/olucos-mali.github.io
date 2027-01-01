@@ -1,12 +1,12 @@
 import { initSite } from '../main.js';
-import { getDomaines, getProjets, getPartenaires, getLieux, getActualites, getCitations } from '../services/api.js';
+import { getDomaines, getProjets, getPartenaires, getLieux, getActualites } from '../services/api.js';
 import { newsLead, newsRow } from '../components/news-list.js';
 import { fillList } from '../components/state.js';
 import { renderDomaines } from '../components/domains.js';
 import { initSlideshow } from '../components/slideshow.js';
 import { initMarquee } from '../components/marquee.js';
-import { projectFeature } from '../components/project-feature.js';
-import { projectIndex } from '../components/project-index.js';
+import { projectLead } from '../components/project-lead.js';
+import { projectList } from '../components/project-list.js';
 import { renderPartenaires } from '../components/partners.js';
 import { renderMap, renderPlaces, renderZones, linkPlacesToMap, pauseMapWhenHidden } from '../components/mali-map.js';
 import { initActionBar } from '../components/action-bar.js';
@@ -79,35 +79,40 @@ fillList(
   { empty: ['Nos domaines d\'intervention seront bientôt présentés.'], error: errorMessage('À propos', '/a-propos/') },
 );
 
-// ---- Projets : un projet en cours en grand + un index des autres ----
-const featureBox = document.querySelector('[data-project-feature]');
-const indexList = document.querySelector('[data-project-index]');
+// ---- Projets : un projet à la une + la liste des autres ----
+const leadBox = document.querySelector('[data-project-lead]');
+const projectListBox = document.querySelector('[data-project-list]');
 const projetsHome = Promise.all([projetsPromise, domainesPromise.catch(() => [])]).then(([projets, domaines]) => {
-  const byId = new Map(domaines.map((d) => [d.id, d]));
   const featured = projets.filter((p) => p.featured);
   const lead = featured.find((p) => p.projectStatus === 'en-cours' && p.coverImage) ?? featured[0];
-  return { byId, lead, others: featured.filter((p) => p !== lead).slice(0, 6) };
+  return { byId: new Map(domaines.map((d) => [d.id, d])), lead, others: featured.filter((p) => p !== lead).slice(0, 6), total: projets.length };
 });
 
 fillList(
-  featureBox,
+  leadBox,
   async () => {
     const { lead } = await projetsHome;
-    return lead ? [projectFeature(lead)] : [];
+    return lead ? [projectLead(lead)] : [];
   },
   (nodes) => nodes,
   { empty: ['Les projets seront bientôt présentés ici.'], error: errorMessage('Nos projets', '/projets/') },
-).then(() => revealOnce([featureBox.querySelector('.ptimeline')], { threshold: 0.6 }));
+).then(() => revealOnce([leadBox.querySelector('.ptimeline')].filter(Boolean), { threshold: 0.6 }));
 
 fillList(
-  indexList,
+  projectListBox,
   async () => {
     const { byId, others } = await projetsHome;
-    return projectIndex(others, byId);
+    return projectList(others, byId);
   },
   (nodes) => nodes,
   { empty: ['D\'autres projets seront bientôt présentés.'], error: errorMessage('Nos projets', '/projets/') },
-).then(() => revealOnce([indexList], { threshold: 0.15 }));
+);
+
+// Lien de suite sous la liste : le vrai nombre de projets publiés
+projetsHome.then(({ total }) => {
+  const more = document.querySelector('[data-project-more]');
+  if (more && total > 1) more.textContent = `Voir les ${total} projets`;
+}).catch(() => {});
 
 // ---- Actualités : la plus récente en grand, les suivantes en lignes ----
 const newsBox = document.querySelector('[data-news]');
@@ -124,17 +129,6 @@ fillList(
     error: ['Les actualités n\'ont pas pu être chargées. Retrouvez-les sur ', el('a', { href: 'https://www.facebook.com/OlucosMali/', rel: 'noopener noreferrer' }, 'notre page Facebook'), '.'],
   },
 ).then(() => revealOnce([newsBox], { threshold: 0.15 }));
-
-// ---- Citation de l'ONG (tirée de ses propres publications) ----
-getCitations().then(([citation]) => {
-  const box = document.querySelector('[data-home-quote]');
-  if (!citation || !box) return;
-  box.replaceChildren(el('figure', { class: 'home-quote__figure' },
-    el('blockquote', {}, el('p', {}, citation.text)),
-    el('figcaption', {}, `${citation.author}, ${citation.context}. `,
-      el('a', { href: citation.source.url, rel: 'noopener noreferrer' }, 'Lire la publication')),
-  ));
-}).catch(() => {});
 
 // ---- Partenaires ----
 fillList(

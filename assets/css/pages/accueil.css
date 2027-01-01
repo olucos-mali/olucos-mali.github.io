@@ -1552,63 +1552,237 @@
   }
 }
 
-/* ---- Projets : un projet en grand + l'index des autres ---- */
-.projects__intro {
-  max-width: 34ch;
-}
-
+/* ---- Projets : un projet à la une (carte sombre) + la liste des autres ---- */
 .projects__layout {
   display: grid;
   gap: var(--space-7);
 }
 
-.projects__index {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
+/* À la une : la photo en haut se fond dans le sarcelle profond, les faits dessous */
+.plead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--teal-900);
+  box-shadow: 0 24px 48px -28px rgb(0 51 51 / 0.55);
 }
 
-.projects__index-title {
+.plead__media {
+  position: relative;
+}
+
+.plead__picture,
+.plead__picture img {
+  display: block;
+  width: 100%;
+}
+
+.plead__picture img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.plead__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 35%,
+    color-mix(in srgb, var(--teal-900) 80%, transparent) 72%,
+    var(--teal-900) 96%);
+}
+
+.plead__body {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: -2.5rem;
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.plead__title {
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  color: var(--color-on-dark);
+}
+
+
+.plead__figure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: none;
+}
+
+.plead__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 2.3rem + 3vw, 4.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--olive-300);
+}
+
+.plead__label {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: var(--color-on-dark);
+}
+
+.plead__summary,
+.plead__partners {
+  color: var(--color-on-dark-muted);
+}
+
+.plead__timeline {
+  margin-top: var(--space-1);
+}
+
+.plead__cta {
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.plead__cta .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.plead__cta:hover .icon {
+  transform: translateX(3px);
+}
+
+/* Autres projets : une liste typographique, séparée par des filets, sans cadres */
+.projects__others {
+  display: grid;
+  align-content: start;
+}
+
+.plist {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.projects__more {
+  justify-self: start;
+  margin-top: var(--space-4);
+}
+
+.plist__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.plist__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4) var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.plist__link:hover {
+  color: var(--ink);
+}
+
+.plist__text {
+  display: grid;
+  gap: 2px;
+}
+
+.plist__domain {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--olive-700);
+}
+
+.plist__title {
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--teal-900);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.plist__link:hover .plist__title {
+  color: var(--teal-600);
+}
+
+.plist__meta {
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.projects__all {
-  justify-self: start;
-  margin-top: var(--space-3);
+/* La flèche n'apparaît qu'au survol ou au focus (la ligne entière est le lien) */
+.plist__go {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--teal-600);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.plist__link:hover .plist__go,
+.plist__link:focus-visible .plist__go {
+  opacity: 1;
+  transform: none;
+}
+
+/* Écrans tactiles : pas de survol, la flèche reste visible pour signaler le lien */
+@media (hover: none) {
+  .plist__go {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (min-width: 64rem) {
   .projects__layout {
-    grid-template-columns: 1.25fr 1fr;
-    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-7);
     align-items: stretch;
   }
 
-  .projects__feature,
-  .projects__feature .pfeature {
-    height: 100%;
-  }
-
-  /* Les lignes se partagent la hauteur ; le bouton s'aligne en bas */
-  .projects__index {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .projects__index .pindex {
+  /* La photo prend toute la hauteur libre ; le texte se pose en bas, sur le fondu */
+  .plead__media {
     flex: 1;
-    display: grid;
-    grid-auto-rows: 1fr;
+    min-height: 16rem;
   }
 
-  .projects__index .pindex__link {
+  .plead__picture,
+  .plead__picture img {
     height: 100%;
   }
 
-  .projects__all {
-    align-self: flex-start;
-    margin-top: var(--space-5);
+  .plead__picture img {
+    aspect-ratio: auto;
+  }
+
+  .plead__body {
+    margin-top: -6rem;
+    padding: 0 var(--space-7) var(--space-7);
+  }
+
+  /* Les lignes se partagent la hauteur de la carte à la une */
+  .projects__others {
+    grid-template-rows: 1fr auto;
+  }
+
+  .plist {
+    grid-auto-rows: 1fr;
   }
 }
 
@@ -1630,11 +1804,6 @@
     padding-inline: var(--space-3);
     font-size: 0.875rem;
     white-space: nowrap;
-  }
-
-  /* Projets : bouton pleine largeur */
-  .projects__all {
-    justify-self: stretch;
   }
 
   /* Appel final : la flèche et sa phrase au centre, boutons pleine largeur */
@@ -1661,33 +1830,6 @@
   .hero__actions {
     flex-wrap: wrap;
   }
-}
-
-/* ---- Citation de l'ONG, sous les projets ---- */
-.home-quote:empty {
-  display: none;
-}
-
-.home-quote {
-  margin-top: var(--space-8);
-  padding-top: var(--space-7);
-  border-top: 1px solid var(--line);
-}
-
-.home-quote blockquote p {
-  max-width: 26ch;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.4rem);
-  line-height: 1.25;
-  color: var(--teal-900);
-  text-wrap: balance;
-}
-
-.home-quote figcaption {
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
 }
 
 /* Lieux et projets partagent le même fond : un seul espacement entre les deux */
