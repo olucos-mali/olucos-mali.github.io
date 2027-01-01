@@ -144,6 +144,25 @@ ol[role="list"] {
   stroke-linejoin: round;
 }
 
+/* Lenis (défilement fluide, assets/js/vendor/) : n'ajoute ses classes que s'il démarre,
+   donc jamais en mouvement réduit (voir assets/js/components/motion.js). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 /* Mouvement réduit : tout est affiché immédiatement */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -153,6 +172,7 @@ ol[role="list"] {
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

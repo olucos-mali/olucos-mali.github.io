@@ -21,6 +21,8 @@ Toute image ajoutée au site doit être inscrite ici. Une image sans ligne dans 
 
 **Usage ajouté (12 oct. 2026)** : `campagne-sini-sanuma-43-*` (en-tête) et `groupe-sensibilisation.*` (405 px, jamais agrandie) servent aussi sur `/verite-stupefiants/`. Mêmes réserves d'autorisation que ci-dessus.
 
+**Usage ajouté (31 déc. 2026)** : `djiguiya-formation-groupe-*` (participantes de dos, aucun visage) sert aussi sur l'accueil, section « Nos sept domaines d'intervention », à la place de `djiguiya-participante-*`. Source 928 px : affichée dans un cadre de 28rem de large au plus. Mêmes réserves d'autorisation que ci-dessus.
+
 ## Photos de la formation coiffure (cas sensible)
 
 Les participants de la formation coiffure DJIGUIYA sont en parcours de reconstruction après une dépendance. Règle appliquée :

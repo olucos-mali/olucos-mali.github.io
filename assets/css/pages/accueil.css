@@ -1,6 +1,6 @@
 /* ==========================================================================
    Page d'accueil — une histoire en 5 actes
-   1. Rencontre (hero) · 2. Preuve (les points deviennent des enfants)
+   1. Rencontre (hero) · 2. Engagement (notre engagement envers la communauté)
    3. Lieu (le Mali en points) · 4. Action (domaines, projets)
    5. Confiance (vision, partenaires) · Appel (la place vide)
    ========================================================================== */
@@ -155,49 +155,199 @@
   }
 }
 
-/* ---- 2. Preuve ---- */
-.proof__inner {
+/* ---- 2. Engagement ---- */
+.commitment {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grande onde douce en fond (reprise de la maquette, recolorée sarcelle très clair) */
+.commitment__wave {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(75%, 60rem);
+  height: auto;
+  color: var(--teal-50);
+  pointer-events: none;
+}
+
+.commitment__head {
+  position: relative;
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-5);
 }
 
-.proof__key {
+.commitment__head .section__head {
+  margin-bottom: 0;
+  justify-items: start;
+}
+
+.commitment__head .text-accent {
+  color: var(--olive-600);
+}
+
+.commitment__rule {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--olive-600);
+}
+
+.commitment__photo-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* Trame de points discrète à côté de la photo (motif de marque) */
+.commitment__dots {
+  position: absolute;
+  inset: 2.5rem -1.5rem auto auto;
+  width: 4rem;
+  height: 11rem;
+  z-index: -1;
+  opacity: 0.9;
+  background-image: radial-gradient(var(--olive-300) 2px, transparent 2.2px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+/* Flourish à nu, sans médaillon (comme la maquette) */
+.commitment__leaf {
+  position: absolute;
+  inset: -1rem auto auto -0.5rem;
+  z-index: 2;
+  width: 4rem;
+  height: 4rem;
+  pointer-events: none;
+}
+
+.commitment__leaf-a { fill: var(--olive-600); }
+.commitment__leaf-b { fill: var(--olive-700); opacity: 0.75; }
+
+.commitment__photo {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Cadre organique : même courbe que la maquette, sur fond de marque (sarcelle clair) */
+.commitment__photo,
+.commitment__photo picture,
+.commitment__photo img {
+  border-radius: 42% 58% 45% 55% / 38% 36% 64% 62%;
+}
+
+.commitment__photo picture {
+  display: block;
+  overflow: hidden;
+}
+
+.commitment__photo::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  z-index: -1;
+  background: var(--teal-100);
+  border-radius: inherit;
+}
+
+.commitment__photo img {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  object-position: 35% center;
+  border: 4px solid var(--paper);
+  box-shadow: var(--shadow-raised);
+}
+
+.commitment__results {
+  position: relative;
+  margin-top: var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.subhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Filet qui se trace de gauche à droite à l'arrivée de la section */
+.subhead::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: var(--space-1);
+  background: linear-gradient(to right, var(--line), transparent);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out) 450ms;
+}
+
+.subhead__title {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-lg);
-  color: var(--olive-700);
-  margin-bottom: calc(-1 * var(--space-4));
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.proof .waffle__grid svg {
-  max-width: 15rem;
+/* Trois points du logo (un point = une personne) à la place de la barre verticale */
+.subhead__dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
 }
 
-.proof .waffle__figure {
-  font-size: var(--text-xl);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.subhead__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-600);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms var(--ease-out);
+}
+
+.subhead__dots span:nth-child(2) {
+  background: var(--olive-600);
+  transition-delay: 120ms;
+}
+
+.subhead__dots span:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+/* État de départ (seulement avec JavaScript ; voir utils/reveal.js) */
+.js .subhead:not(.is-in) .subhead__dots span {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.js .subhead:not(.is-in)::after {
+  transform: scaleX(0);
 }
 
 @media (min-width: 48rem) {
-  .proof .waffle__grid svg {
-    max-width: 24rem;
+  .commitment__head {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-8);
   }
 
-  .proof .waffle__figure {
-    font-size: var(--text-2xl);
+  .commitment__photo-wrap {
+    max-width: 28rem;
+    margin-inline: 0;
   }
-}
 
-.proof__more {
-  display: grid;
-  gap: var(--space-4);
-}
+  .commitment__leaf {
+    left: -1.75rem;
+  }
 
-.proof__more-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--color-text-muted);
+  .commitment__photo img {
+    height: 20rem;
+  }
 }
 
 .stats {
@@ -205,52 +355,168 @@
   gap: var(--space-5);
 }
 
+/* Carte surélevée : icône + texte en tête, lien en pied (gabarit de la maquette) */
 .stat {
   position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out),
+              border-color var(--duration-base) var(--ease-out);
+}
+
+.stat:hover {
+  border-color: var(--teal-300);
+}
+
+/* Apparition en cascade, une seule fois (voir utils/reveal.js) */
+.js .stats:not(.is-in) .stat {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js .stats .stat:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.js .stats .stat:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+/* Vague décorative dans le coin, sous le contenu (reprise de la maquette, sarcelle très clair) */
+.stat__corner {
+  position: absolute;
+  inset: auto -0.5rem -0.5rem auto;
+  z-index: 0;
+  width: 7rem;
+  height: 6rem;
+  color: var(--teal-50);
+  pointer-events: none;
+}
+
+.stat__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.stat__text {
   display: grid;
   gap: var(--space-1);
-  padding-top: var(--space-4);
+  padding-top: var(--space-1);
 }
 
-/* Le filet se trace de gauche à droite, dans le sens de la flèche */
-.stat::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--olive-600);
-  transform-origin: left;
+.stat__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--teal-50);
+  color: var(--teal-600);
 }
 
-.js .stat::before {
-  transition: transform 800ms var(--ease-out);
+.stat__icon .icon {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
-.js .stats .stat:nth-child(2)::before {
-  transition-delay: 160ms;
-}
-
-.js .stats:not(.is-in) .stat::before {
-  transform: scaleX(0);
+/* Compteur animé : largeur finale réservée (voir home-motion.js) pour que le texte ne bouge pas */
+.stat__value [data-count-up] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .stat__value {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-xl);
-  color: var(--olive-700);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  color: var(--ink);
 }
 
-.stat__source {
-  margin-top: var(--space-1);
+.stat__label {
   font-size: var(--text-sm);
+  line-height: 1.6;
   color: var(--color-text-muted);
+}
+
+.stat__link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.stat__link-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--teal-600);
+  color: #fff;
+  transition: background var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.stat__link-icon .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.stat__link-text {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.stat__link:hover .stat__link-text {
+  color: var(--color-link-hover);
+  text-decoration-color: currentColor;
+}
+
+.stat__link:hover .stat__link-icon {
+  background: var(--teal-700);
+  transform: translateX(4px);
 }
 
 @media (min-width: 48rem) {
   .stats {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
+    gap: var(--space-5);
+  }
+}
+
+/* Bureau : les trois résultats sur une ligne, comme la maquette */
+@media (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -293,13 +559,27 @@
   }
 }
 
-/* ---- 4. Action : domaines ---- */
+/* ---- 4. Action : domaines ----
+   Même grammaire que l'engagement (onde, cadre organique, feuilles, points),
+   puis une grille de cartes : un domaine mis en avant, le dernier en bandeau. */
+.domains {
+  position: relative;
+  overflow: hidden;
+}
+
+.domains__wave {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(75%, 60rem);
+  height: auto;
+  color: var(--teal-50);
+  pointer-events: none;
+}
+
 .domains__head {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 5.5rem;
-  align-items: start;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
+  gap: var(--space-7);
 }
 
 .domains__head .section__head {
@@ -307,46 +587,364 @@
   justify-items: start;
 }
 
+.domains__head .text-accent {
+  color: var(--olive-600);
+}
+
+.domains__rule {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--olive-600);
+}
+
+/* Lien texte + pastille flèche (même dessin que les liens des cartes de résultats) */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.arrow-link__text {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.arrow-link__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--teal-600);
+  color: var(--color-on-primary);
+  transition: background var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.arrow-link__icon .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.arrow-link:hover .arrow-link__text {
+  color: var(--color-link-hover);
+  text-decoration-color: currentColor;
+}
+
+.arrow-link:hover .arrow-link__icon {
+  background: var(--teal-700);
+  transform: translateX(4px);
+}
+
+/* Photo dans un cadre organique, en miroir de celui de l'engagement */
+.domains__photo-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.domains__dots {
+  position: absolute;
+  inset: 2.5rem -1.5rem auto auto;
+  z-index: -1;
+  width: 4rem;
+  height: 11rem;
+  opacity: 0.9;
+  background-image: radial-gradient(var(--olive-300) 2px, transparent 2.2px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.domains__leaf {
+  position: absolute;
+  inset: -1rem auto auto -0.5rem;
+  z-index: 2;
+  width: 4rem;
+  height: 4rem;
+  pointer-events: none;
+}
+
+.domains__leaf .leaf-a { fill: var(--olive-600); }
+.domains__leaf .leaf-b { fill: var(--olive-700); opacity: 0.75; }
+
 .domains__photo {
   position: relative;
   isolation: isolate;
-  max-width: 15rem;
-  margin-top: var(--space-2);
 }
 
+.domains__photo,
+.domains__photo picture,
 .domains__photo img {
-  border-radius: var(--radius-lg);
-  aspect-ratio: 1;
-  object-fit: cover;
+  border-radius: 55% 45% 58% 42% / 42% 48% 52% 58%;
 }
 
-/* Trame de points discrète derrière la photo (motif de marque) */
+.domains__photo picture {
+  display: block;
+  overflow: hidden;
+}
+
 .domains__photo::before {
   content: "";
   position: absolute;
-  inset: auto -0.75rem -0.75rem auto;
-  width: 70%;
-  height: 70%;
+  inset: -0.75rem;
   z-index: -1;
-  background-image: radial-gradient(var(--olive-300) 1.6px, transparent 1.8px);
-  background-size: 14px 14px;
+  background: var(--teal-100);
+  border-radius: inherit;
+}
+
+.domains__photo img {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  object-position: 45% 40%;
+  border: 4px solid var(--paper);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Liste */
+.domains__list {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.domain-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.domain-grid__loading {
+  color: var(--color-text-muted);
+}
+
+.domain-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
+}
+
+.domain-card__corner {
+  position: absolute;
+  inset: auto -0.5rem -0.5rem auto;
+  z-index: 0;
+  width: 6.5rem;
+  height: 5.5rem;
+  color: var(--teal-50);
+  pointer-events: none;
+}
+
+.domain-card > :not(.domain-card__corner) {
+  position: relative;
+  z-index: 1;
+}
+
+.domain-card__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--teal-50);
+  color: var(--teal-600);
+  transition: background var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out);
+}
+
+.domain-card__icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.domain-card__body {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.domain-card__title {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.domain-card__text {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Lien en pied de carte, calé en bas quelle que soit la longueur du texte */
+.domain-card__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.domain-card__link-text {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.domain-card__link-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--teal-600);
+  color: var(--color-on-primary);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.domain-card__link-icon .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.domain-card__link:hover .domain-card__link-text {
+  color: var(--color-link-hover);
+  text-decoration-color: currentColor;
+}
+
+.domain-card__link:hover .domain-card__link-icon {
+  transform: translateX(4px);
+}
+
+/* Survol ou focus du lien : la pastille du domaine s'allume */
+.domain-card:has(.domain-card__link:hover, .domain-card__link:focus-visible) .domain-card__icon {
+  background: var(--teal-600);
+  color: var(--color-on-primary);
+}
+
+/* Domaine mis en avant : sarcelle profond */
+.domain-card--featured {
+  border-color: transparent;
+  background: var(--teal-800);
+}
+
+.domain-card--featured .domain-card__corner {
+  color: var(--teal-900);
+}
+
+.domain-card--featured .domain-card__icon {
+  background: color-mix(in srgb, var(--paper) 14%, transparent);
+  color: var(--color-on-primary);
+}
+
+.domain-card--featured .domain-card__title,
+.domain-card--featured .domain-card__link {
+  color: var(--color-on-primary);
+}
+
+.domain-card--featured .domain-card__text {
+  color: var(--color-on-dark-muted);
+}
+
+.domain-card--featured .domain-card__link-text {
+  text-decoration-color: color-mix(in srgb, var(--paper) 50%, transparent);
+}
+
+.domain-card--featured .domain-card__link:hover .domain-card__link-text {
+  color: var(--color-on-primary);
+}
+
+.domain-card--featured .domain-card__link-icon {
+  background: var(--paper);
+  color: var(--teal-800);
+}
+
+.domain-card--featured .domain-card__link:focus-visible {
+  outline-color: var(--paper);
+}
+
+.domain-card--featured:has(.domain-card__link:hover, .domain-card__link:focus-visible) .domain-card__icon {
+  background: var(--paper);
+  color: var(--teal-800);
+}
+
+/* Dernier domaine : bandeau sur toute la largeur, fond sarcelle très clair */
+.domain-card--banner {
+  border-color: var(--teal-100);
+  background: var(--teal-50);
+  box-shadow: none;
+}
+
+.domain-card--banner .domain-card__icon {
+  border: 1px solid var(--teal-100);
+  background: var(--paper);
 }
 
 @media (min-width: 48rem) {
   .domains__head {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: var(--space-8);
-    margin-bottom: var(--space-6);
   }
 
-  .domains__photo {
-    max-width: 17rem;
+  .domains__photo-wrap {
+    margin-inline: auto 0;
+  }
+
+  .domains__photo img {
+    height: 20rem;
+  }
+
+  .domain-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .domain-card {
+    padding: var(--space-6);
+  }
+
+  .domain-card--banner {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .domain-card--banner .domain-card__body {
+    flex: 1 1 auto;
+    gap: var(--space-1);
+  }
+
+  .domain-card--banner .domain-card__link {
     margin-top: 0;
+    align-self: center;
   }
+}
 
-  .domains__photo::before {
-    inset: auto -1.5rem -1.5rem auto;
+@media (min-width: 64rem) {
+  .domain-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -698,25 +1296,6 @@
     white-space: nowrap;
   }
 
-  /* Preuve : la grille de points et sa légende au centre */
-  .proof__key,
-  .proof .waffle__caption {
-    text-align: center;
-  }
-
-  .proof .waffle__grid svg {
-    max-width: min(100%, 20rem);
-    margin-inline: auto;
-  }
-
-  .proof .waffle__legend {
-    justify-content: center;
-  }
-
-  .proof .waffle__source {
-    margin-inline: auto;
-  }
-
   /* Projets : bouton pleine largeur */
   .projects__all {
     justify-self: stretch;
@@ -738,11 +1317,6 @@
 
   .engage-path .button {
     justify-self: stretch;
-  }
-
-  /* Les trois points suivent la phrase centrée */
-  .proof__key.gather-title::before {
-    margin-inline: auto;
   }
 }
 

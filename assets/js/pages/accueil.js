@@ -2,23 +2,25 @@ import { initSite } from '../main.js';
 import { getDomaines, getProjets, getPartenaires, getLieux, getActualites, getCitations } from '../services/api.js';
 import { newsLead, newsRow } from '../components/news-list.js';
 import { fillList } from '../components/state.js';
-import { renderDomaines, initDomainsDisclosure } from '../components/domains.js';
+import { renderDomaines } from '../components/domains.js';
 import { projectFeature } from '../components/project-feature.js';
 import { projectIndex } from '../components/project-index.js';
 import { renderPartenaires } from '../components/partners.js';
-import { renderWaffle } from '../components/waffle.js';
 import { renderMap, renderPlaces, linkPlacesToMap, pauseMapWhenHidden } from '../components/mali-map.js';
 import { initActionBar } from '../components/action-bar.js';
 import { initJoinDot } from '../components/join-dot.js';
+import { initHeroParallax, initCountUp } from '../components/home-motion.js';
 import { el } from '../utils/dom.js';
 import { revealOnce } from '../utils/reveal.js';
 
 initSite();
-renderWaffle(document.querySelector('[data-waffle]'));
+initHeroParallax(document.querySelector('.hero__photo'));
+initCountUp(document.querySelectorAll('[data-count-up]'));
 initJoinDot(document.querySelector('#rejoindre'));
 
 // Une seule animation par section, déclenchée à l'arrivée à l'écran
 revealOnce(document.querySelectorAll('[data-reveal]'), { threshold: 0.6 });
+revealOnce(document.querySelectorAll('.subhead'), { threshold: 0.9 });
 revealOnce([document.querySelector('.stats')], { threshold: 0.4 });
 revealOnce([document.querySelector('#rejoindre')], { threshold: 0.35 });
 initActionBar(document.querySelector('[data-action-bar]'), {
@@ -59,10 +61,13 @@ fillList(
 const domainsList = document.querySelector('[data-domains]');
 fillList(
   domainsList,
-  () => domainesPromise,
-  renderDomaines,
+  async () => {
+    const [domaines, projets] = await Promise.all([domainesPromise, projetsPromise.catch(() => [])]);
+    return domaines.length ? [domaines, projets] : [];
+  },
+  ([domaines, projets]) => renderDomaines(domaines, projets),
   { empty: ['Nos domaines d\'intervention seront bientôt présentés.'], error: errorMessage('À propos', '/a-propos/') },
-).then(() => initDomainsDisclosure(domainsList));
+);
 
 // ---- Projets : un projet en cours en grand + un index des autres ----
 const featureBox = document.querySelector('[data-project-feature]');

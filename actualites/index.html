@@ -32,6 +32,9 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/pages/actualites.css">
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/js/vendor/lenis.min.js"></script>
   <script type="module" src="/assets/js/pages/actualites.js"></script>
 </head>
 <body>
@@ -53,16 +56,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="/">Accueil</a></li>
-          <li class="site-nav__group">
-            <button class="site-nav__link site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-ong" data-submenu-toggle>
-              L'ONG
-              <svg class="icon site-nav__chevron" aria-hidden="true"><use href="/assets/images/icons.svg#i-chevron-down"/></svg>
-            </button>
-            <ul class="site-nav__submenu" id="menu-ong" role="list">
-              <li><a href="/a-propos/">À propos de nous</a></li>
-              <li><a href="/partenaires/">Nos partenaires</a></li>
-            </ul>
-          </li>
+          <li><a class="site-nav__link" href="/a-propos/">À propos de nous</a></li>
           <li class="site-nav__group">
             <button class="site-nav__link site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-actions" data-submenu-toggle>
               Nos actions
