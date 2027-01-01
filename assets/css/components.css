@@ -1116,13 +1116,15 @@ body.has-action-bar {
 
 .ptimeline__dots {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  gap: clamp(2px, 0.8vw, 5px);
 }
 
+/* Une seule ligne : les points rétrécissent sur petit écran au lieu de passer à la ligne */
 .ptimeline__dot {
-  width: 10px;
-  height: 10px;
+  flex: 0 1 10px;
+  min-width: 5px;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 1.5px solid rgb(255 255 255 / 0.32);
 }

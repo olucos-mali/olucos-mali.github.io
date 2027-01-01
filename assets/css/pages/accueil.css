@@ -1383,7 +1383,7 @@
 
 @media (min-width: 64rem) {
   .vision__inner {
-    grid-template-columns: 14rem minmax(0, 1fr) 20rem;
+    grid-template-columns: 17rem minmax(0, 1fr) 20rem;
     gap: var(--space-8);
   }
 
@@ -1394,7 +1394,7 @@
 
 @media (min-width: 80rem) {
   .vision__inner {
-    grid-template-columns: 16rem minmax(0, 1fr) 21rem;
+    grid-template-columns: 19rem minmax(0, 1fr) 21rem;
     gap: var(--space-9);
   }
 }
@@ -1806,20 +1806,7 @@
     white-space: nowrap;
   }
 
-  /* Appel final : la flèche et sa phrase au centre, boutons pleine largeur */
-  .engage__head {
-    justify-items: center;
-    text-align: center;
-  }
-
-  .engage__figure {
-    justify-content: center;
-  }
-
-  .engage__caption {
-    text-align: left;
-  }
-
+  /* Appel final : aligné à gauche comme le reste de la page, boutons pleine largeur */
   .engage-path .button {
     justify-self: stretch;
   }
@@ -1878,6 +1865,14 @@
 .news-lead__title {
   font-size: var(--text-2xl);
   line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .news-lead__title {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
 }
 
 .news-lead__title a,
@@ -2082,9 +2077,37 @@
 
 /* Pause au survol, au focus, ou hors écran */
 .partners__viewport.is-offscreen .partner-list,
+.partners__viewport.is-held .partner-list,
 .partners__viewport.is-marquee:hover .partner-list,
 .partners__viewport.is-marquee:focus-within .partner-list {
   animation-play-state: paused;
+}
+
+/* Mobile : logos plus grands, moins d'espace entre eux */
+@media (max-width: 47.99rem) {
+  .partners__viewport.is-marquee {
+    padding-block: var(--space-5);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .partners__viewport.is-marquee .partner-item {
+    height: 4.5rem;
+    padding: 0 var(--space-5);
+  }
+
+  .partners__viewport.is-marquee .partner-item__logo {
+    height: 3.5rem;
+  }
+
+  .partners__viewport.is-marquee .partner-item__logo img {
+    max-width: 8.5rem;
+  }
+}
+
+.partners__viewport.is-marquee:focus-visible {
+  outline: 2px solid var(--teal-600);
+  outline-offset: 4px;
 }
 
 @keyframes partners-marquee {

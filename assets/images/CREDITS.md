@@ -56,6 +56,8 @@ Récupérés à la demande du porteur du projet. **Aucun n'a encore été valid�
 | `cniecs.png` | CNIECS | Photo de profil de la page Facebook « Cniecs Mali », recadrée (source de 257 px : logo un peu flou à grande taille) |
 | `alphalog.png` | ONG ALPHALOG | Photo de profil de la page Facebook d'ALPHALOG, recadrée |
 
+Chaque `.png` a une version `.webp` de 120 px de haut (même image, réduite et compressée, 1er janv. 2027) : c'est elle que le site affiche. Les `.png` restent comme fichiers source.
+
 Sans logo trouvé : TS COM, ETS OKK, Les CANDACES (aucune page identifiable en ligne) (le nom reste en texte, avec un point de la marque).
 
 ## Images manquantes

@@ -1,7 +1,8 @@
 /**
  * Diaporama photo discret : fondu enchaîné + zoom lent (CSS), une photo toutes les `interval` ms.
  *
- * Pause au survol et au focus clavier ; arrêt hors écran et onglet caché.
+ * Pause au survol, au focus clavier et d'un toucher (un second toucher relance) ;
+ * arrêt hors écran et onglet caché. WCAG 2.2.2.
  * Mouvement réduit : aucun défilement, la première photo reste affichée.
  * Sans JavaScript : la première photo seule reste affichée.
  */
@@ -14,6 +15,7 @@ export function initSlideshow(root, { interval = 6000 } = {}) {
 
   let index = 0;
   let held = false;      // survol / focus à l'intérieur
+  let tapped = false;    // arrêté d'un toucher (écran tactile)
   let visible = false;   // à l'écran et onglet actif
   let timer = null;
 
@@ -30,7 +32,7 @@ export function initSlideshow(root, { interval = 6000 } = {}) {
     if (caption) caption.textContent = slides[index].dataset.caption;
   }
 
-  const playing = () => !held && visible;
+  const playing = () => !held && !tapped && visible;
 
   function restart() {
     clearTimeout(timer);
@@ -38,8 +40,11 @@ export function initSlideshow(root, { interval = 6000 } = {}) {
     if (playing()) timer = setTimeout(() => { show(index + 1); restart(); }, interval);
   }
 
-  root.addEventListener('pointerenter', () => { held = true; restart(); });
-  root.addEventListener('pointerleave', () => { held = false; restart(); });
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { held = true; restart(); } });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { held = false; restart(); } });
+  root.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'touch') { tapped = !tapped; restart(); }
+  });
   root.addEventListener('focusin', () => { held = true; restart(); });
   root.addEventListener('focusout', (e) => {
     if (!root.contains(e.relatedTarget)) { held = false; restart(); }
