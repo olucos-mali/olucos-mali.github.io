@@ -560,8 +560,8 @@
 }
 
 /* ---- 4. Action : domaines ----
-   Même grammaire que l'engagement (onde, cadre organique, feuilles, points),
-   puis une grille de cartes : un domaine mis en avant, le dernier en bandeau. */
+   Onde et cadre organique (en miroir de l'engagement), diaporama, puis une grille :
+   le domaine phare en grande carte photo, les six autres en grille à côté. */
 .domains {
   position: relative;
   overflow: hidden;
@@ -585,18 +585,6 @@
 .domains__head .section__head {
   margin-bottom: 0;
   justify-items: start;
-}
-
-.domains__head .text-accent {
-  color: var(--olive-600);
-}
-
-.domains__rule {
-  display: block;
-  width: 4rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--olive-600);
 }
 
 /* Lien texte + pastille flèche (même dessin que les liens des cartes de résultats) */
@@ -664,35 +652,19 @@
   pointer-events: none;
 }
 
-.domains__leaf {
-  position: absolute;
-  inset: -1rem auto auto -0.5rem;
-  z-index: 2;
-  width: 4rem;
-  height: 4rem;
-  pointer-events: none;
-}
-
-.domains__leaf .leaf-a { fill: var(--olive-600); }
-.domains__leaf .leaf-b { fill: var(--olive-700); opacity: 0.75; }
-
-.domains__photo {
+/* ---- Diaporama dans le cadre organique ---- */
+.slideshow__frame {
   position: relative;
   isolation: isolate;
 }
 
-.domains__photo,
-.domains__photo picture,
-.domains__photo img {
+.slideshow__frame,
+.slideshow__viewport {
   border-radius: 55% 45% 58% 42% / 42% 48% 52% 58%;
 }
 
-.domains__photo picture {
-  display: block;
-  overflow: hidden;
-}
-
-.domains__photo::before {
+/* Anneau sarcelle clair autour du cadre */
+.slideshow__frame::before {
   content: "";
   position: absolute;
   inset: -0.75rem;
@@ -701,14 +673,61 @@
   border-radius: inherit;
 }
 
-.domains__photo img {
+.slideshow__viewport {
+  position: relative;
+  overflow: hidden;
+  height: 18rem;
+  border: 4px solid var(--paper);
+  background: var(--teal-50);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Fondu enchaîné : la nouvelle photo apparaît par-dessus,
+   l'ancienne reste pleine dessous jusqu'à la fin du fondu puis disparaît. */
+.slideshow__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0s linear 1.2s;
+}
+
+.slideshow__slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.slideshow__slide picture,
+.slideshow__slide img {
   display: block;
   width: 100%;
-  height: 18rem;
+  height: 100%;
+}
+
+.slideshow__slide img {
   object-fit: cover;
-  object-position: 45% 40%;
-  border: 4px solid var(--paper);
-  box-shadow: var(--shadow-raised);
+  object-position: 50% 45%;
+  transform-origin: 60% 50%;
+}
+
+/* Zoom très lent sur la photo affichée, seulement pendant le défilement */
+@media (prefers-reduced-motion: no-preference) {
+  .slideshow.is-playing .slideshow__slide.is-active img {
+    animation: slideshow-drift 7.5s linear both;
+  }
+}
+
+@keyframes slideshow-drift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+.slideshow__caption {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-muted);
 }
 
 /* Liste */
@@ -721,7 +740,7 @@
 
 .domain-grid {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .domain-grid__loading {
@@ -756,12 +775,37 @@
   z-index: 1;
 }
 
+/* Cartes compactes : icône à gauche, titre, texte et lien à droite */
+.domain-card:not(.domain-card--featured) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-items: start;
+}
+
+.domain-card:not(.domain-card--featured) .domain-card__icon {
+  grid-row: span 2;
+}
+
+.domain-card:not(.domain-card--featured) .domain-card__body,
+.domain-card:not(.domain-card--featured) .domain-card__link {
+  grid-column: 2;
+}
+
+.domain-card:not(.domain-card--featured) .domain-card__link {
+  justify-self: start;
+  align-self: end;
+  margin-top: 0;
+}
+
 .domain-card__icon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: var(--teal-50);
   color: var(--teal-600);
@@ -770,8 +814,8 @@
 }
 
 .domain-card__icon .icon {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .domain-card__body {
@@ -780,7 +824,7 @@
 }
 
 .domain-card__title {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   line-height: 1.3;
   color: var(--ink);
   text-wrap: balance;
@@ -843,10 +887,39 @@
   color: var(--color-on-primary);
 }
 
-/* Domaine mis en avant : sarcelle profond */
+/* Domaine phare : sarcelle profond, avec sa photo en tête */
 .domain-card--featured {
   border-color: transparent;
   background: var(--teal-800);
+}
+
+.domain-card__media {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-1);
+}
+
+.domain-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 70% 20%;
+}
+
+.domain-card__caption {
+  padding: var(--space-2) var(--space-5) 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-on-dark-muted);
+}
+
+.domain-card--featured .domain-card__title {
+  font-size: var(--text-lg);
+}
+
+.domain-card--featured .domain-card__text {
+  max-width: 52ch;
+  font-size: var(--text-base);
 }
 
 .domain-card--featured .domain-card__corner {
@@ -889,18 +962,6 @@
   color: var(--teal-800);
 }
 
-/* Dernier domaine : bandeau sur toute la largeur, fond sarcelle très clair */
-.domain-card--banner {
-  border-color: var(--teal-100);
-  background: var(--teal-50);
-  box-shadow: none;
-}
-
-.domain-card--banner .domain-card__icon {
-  border: 1px solid var(--teal-100);
-  background: var(--paper);
-}
-
 @media (min-width: 48rem) {
   .domains__head {
     grid-template-columns: 1fr 1fr;
@@ -909,10 +970,20 @@
   }
 
   .domains__photo-wrap {
-    margin-inline: auto 0;
+    order: -1;
+    margin-inline: 0 auto;
   }
 
-  .domains__photo img {
+  .domains__wave {
+    inset: 0 auto auto 0;
+    transform: scaleX(-1);
+  }
+
+  .domains__dots {
+    inset: 2.5rem auto auto -1.5rem;
+  }
+
+  .slideshow__viewport {
     height: 20rem;
   }
 
@@ -920,32 +991,88 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .domain-card {
-    padding: var(--space-6);
-  }
-
-  .domain-card--banner {
+  .domain-card--featured {
     grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-5);
   }
 
-  .domain-card--banner .domain-card__body {
-    flex: 1 1 auto;
-    gap: var(--space-1);
+  .domain-card__media img {
+    aspect-ratio: 21 / 9;
   }
 
-  .domain-card--banner .domain-card__link {
-    margin-top: 0;
-    align-self: center;
-  }
 }
 
 @media (min-width: 64rem) {
   .domain-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* Le domaine phare occupe la colonne de gauche sur trois lignes, les six autres
+     remplissent les deux colonnes de droite : une grille pleine, sans bandeau.
+     La photo remplit la carte, le texte se pose en bas sur un dégradé sarcelle profond. */
+  .domain-card--featured {
+    grid-column: 1;
+    grid-row: span 3;
+    justify-content: flex-end;
+    padding: var(--space-6);
+  }
+
+  .domain-card--featured .domain-card__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+  }
+
+  .domain-card--featured .domain-card__media picture,
+  .domain-card--featured .domain-card__media img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* Recadrage vertical dédié (source portrait) : l'intervenant et le kakémono */
+  .domain-card--featured .domain-card__media img {
+    object-position: 50% 30%;
+  }
+
+  .domain-card--featured .domain-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      var(--teal-900) 0%,
+      color-mix(in srgb, var(--teal-900) 88%, transparent) 32%,
+      color-mix(in srgb, var(--teal-900) 35%, transparent) 58%,
+      transparent 78%
+    );
+  }
+
+  /* Légende en haut à gauche, sur une pastille claire */
+  .domain-card--featured .domain-card__caption {
+    position: absolute;
+    inset: var(--space-4) var(--space-4) auto var(--space-4);
+    z-index: 1;
+    width: fit-content;
+    max-width: 34rem;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    color: var(--ink-muted);
+  }
+
+  .domain-card--featured .domain-card__corner {
+    display: none;
+  }
+
+  /* Tout le bloc texte se cale en bas, sur le dégradé */
+  .domain-card--featured .domain-card__icon {
+    margin-top: auto;
+  }
+
+  .domain-card--featured .domain-card__link {
+    margin-top: var(--space-1);
+  }
+
 }
 
 /* ---- 5. Confiance : la vision et les valeurs, une pause sombre ----
@@ -1518,4 +1645,84 @@
 .engage__mark .dot--empty.is-filled {
   fill-opacity: 1;
   stroke-dasharray: none;
+}
+
+/* ---- Partenaires : bandeau de logos qui défile de droite à gauche ----
+   Logos seuls, à hauteur égale ; les noms restent lus par les lecteurs d'écran.
+   Sans logo fourni : le nom, composé comme un logotype.
+   Sans JavaScript ou en mouvement réduit, la grille d'origine (components.css) reste affichée. */
+.partners__viewport.is-marquee {
+  overflow: hidden;
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--line);
+  /* Fondu sur les bords : les logos entrent et sortent en douceur */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.partners__viewport.is-marquee .partner-list {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 0;
+  animation: partners-marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.partners__viewport.is-marquee .partner-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  padding: 0 var(--space-7);
+  border: 0;
+}
+
+.partners__viewport.is-marquee .partner-item__logo {
+  height: 3.25rem;
+  margin: 0;
+}
+
+.partners__viewport.is-marquee .partner-item__logo img {
+  max-width: 10rem;
+  object-position: center;
+}
+
+.partners__viewport.is-marquee .partner-item__detail {
+  display: none;
+}
+
+/* Avec logo : le nom n'est plus affiché, mais reste lu */
+.partners__viewport.is-marquee .partner-item--logo .partner-item__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sans logo : le nom seul, en logotype sobre */
+.partners__viewport.is-marquee .partner-item:not(.partner-item--logo) .partner-item__logo {
+  display: none;
+}
+
+.partners__viewport.is-marquee .partner-item:not(.partner-item--logo) .partner-item__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--teal-900);
+  white-space: nowrap;
+}
+
+/* Pause au survol, au focus, ou hors écran */
+.partners__viewport.is-offscreen .partner-list,
+.partners__viewport.is-marquee:hover .partner-list,
+.partners__viewport.is-marquee:focus-within .partner-list {
+  animation-play-state: paused;
+}
+
+@keyframes partners-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

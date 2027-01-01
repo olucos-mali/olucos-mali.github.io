@@ -21,7 +21,9 @@ Toute image ajoutée au site doit être inscrite ici. Une image sans ligne dans 
 
 **Usage ajouté (12 oct. 2026)** : `campagne-sini-sanuma-43-*` (en-tête) et `groupe-sensibilisation.*` (405 px, jamais agrandie) servent aussi sur `/verite-stupefiants/`. Mêmes réserves d'autorisation que ci-dessus.
 
-**Usage ajouté (31 déc. 2026)** : `djiguiya-formation-groupe-*` (participantes de dos, aucun visage) sert aussi sur l'accueil, section « Nos sept domaines d'intervention », à la place de `djiguiya-participante-*`. Source 928 px : affichée dans un cadre de 28rem de large au plus. Mêmes réserves d'autorisation que ci-dessus.
+**Usage ajouté (31 déc. 2026)** : `djiguiya-formation-groupe-*` (participantes de dos, aucun visage) sert aussi sur l'accueil, section « Nos sept domaines d'intervention », à la place de `djiguiya-participante-*`. Source 928 px : affichée dans un cadre de 28rem de large au plus. Elle ouvre un diaporama de trois photos sans visage identifiable, avec `djiguiya-henne-pied-*` et `djiguiya-henne-motifs-*` (la palette de maquillage, où deux visages sont visibles, a été écartée). Mêmes réserves d'autorisation que ci-dessus.
+
+**Usage ajouté (1er janv. 2027)** : `agriboost-intervenant-*` illustre la carte « Prévention et sensibilisation sur les drogues » de l'accueil, avec une légende qui dit ce qu'elle montre (le kakémono d'Olucos Mali lors de la journée AGRI-BOOST du 10 oct. 2026), sans la présenter comme une action de prévention. Personne identifiable (adulte) : autorisation pour le site à confirmer. Sur grand écran, la carte verticale utilise `agriboost-intervenant-portrait-480/960.*` : bande de 480 × 720 px découpée dans l'original `source/facebook/agriboost-10.jpg` (l'intervenant et le kakémono), agrandie en 2× (Lanczos) avec un léger renforcement de netteté.
 
 ## Photos de la formation coiffure (cas sensible)
 

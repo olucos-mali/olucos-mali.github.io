@@ -3,6 +3,8 @@ import { getDomaines, getProjets, getPartenaires, getLieux, getActualites, getCi
 import { newsLead, newsRow } from '../components/news-list.js';
 import { fillList } from '../components/state.js';
 import { renderDomaines } from '../components/domains.js';
+import { initSlideshow } from '../components/slideshow.js';
+import { initMarquee } from '../components/marquee.js';
 import { projectFeature } from '../components/project-feature.js';
 import { projectIndex } from '../components/project-index.js';
 import { renderPartenaires } from '../components/partners.js';
@@ -17,6 +19,7 @@ initSite();
 initHeroParallax(document.querySelector('.hero__photo'));
 initCountUp(document.querySelectorAll('[data-count-up]'));
 initJoinDot(document.querySelector('#rejoindre'));
+initSlideshow(document.querySelector('[data-slideshow]'));
 
 // Une seule animation par section, déclenchée à l'arrivée à l'écran
 revealOnce(document.querySelectorAll('[data-reveal]'), { threshold: 0.6 });
@@ -132,4 +135,4 @@ fillList(
   getPartenaires,
   renderPartenaires,
   { empty: ['Nos partenaires seront bientôt présentés.'], error: errorMessage('Nos partenaires', '/partenaires/') },
-);
+).then(() => initMarquee(document.querySelector('[data-marquee]')));
