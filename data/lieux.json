@@ -51,5 +51,29 @@
       }
     ],
     "status": "published"
+  },
+  {
+    "id": "mopti",
+    "name": "Mopti",
+    "lat": 14.4843,
+    "lon": -4.183,
+    "kind": "action",
+    "label": "right",
+    "items": [
+      {
+        "text": "Sensibilisation continue aux dangers des stupéfiants, en 2024 et 2025",
+        "project": null
+      },
+      {
+        "text": "Journée internationale contre la drogue et forum FORJEUMA, en 2025",
+        "project": null
+      },
+      {
+        "text": "Missions de terrain et échanges avec World Vision et les acteurs locaux, en 2026",
+        "project": null
+      }
+    ],
+    "source": "Fiche Olucos Mali sur l'annuaire PADEV-Mali (mise à jour 8/2026), relevée le 1er janv. 2027",
+    "status": "published"
   }
 ]

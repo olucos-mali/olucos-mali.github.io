@@ -595,6 +595,55 @@
   white-space: nowrap;
 }
 
+/* Zone d'intervention sans détail publié : un anneau (forme distincte, pas seulement la couleur), sans halo */
+.map-marker--zone .map-marker__dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 3px solid var(--olive-600);
+  background: var(--paper);
+}
+
+.map-marker--zone .map-marker__dot::after {
+  display: none;
+}
+
+.map-marker--zone .map-marker__label {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Lignes fines depuis le siège (accueil) */
+.map-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map-route {
+  fill: none;
+  stroke: var(--teal-600);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: opacity var(--duration-base) var(--ease-out), stroke-width var(--duration-base) var(--ease-out);
+}
+
+.map-route--zone {
+  stroke: var(--olive-600);
+  opacity: 0.4;
+}
+
+.map-route[data-active] {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
 /* Le point reste sur le lieu ; seule l'étiquette change de côté */
 .map-marker--label-right { transform: translate(-0.45rem, -50%); }
 .map-marker--label-left { flex-direction: row-reverse; transform: translate(calc(-100% + 0.45rem), -50%); }
@@ -774,6 +823,17 @@ body.has-action-bar {
 
 .js [data-map]:not(.is-in) .map-marker__dot {
   transform: scale(0.3);
+}
+
+/* Les lignes se tracent depuis le siège, une à une, avant que chaque lieu s'allume */
+.js [data-map] .map-route {
+  transition: stroke-dashoffset 900ms var(--ease-out) var(--rdelay, 0ms),
+              opacity var(--duration-base) var(--ease-out),
+              stroke-width var(--duration-base) var(--ease-out);
+}
+
+.js [data-map]:not(.is-in) .map-route {
+  stroke-dashoffset: 1;
 }
 
 /* Une fois allumés, les lieux pulsent sans arrêt (halo doux, décalé d'un lieu à l'autre).

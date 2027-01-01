@@ -520,42 +520,178 @@
   }
 }
 
-/* ---- 3. Lieu ---- */
+/* ---- 3. Lieu ----
+   La carte en points est la pièce maîtresse : depuis le siège, une ligne fine se trace vers chaque lieu.
+   À côté : les actions documentées, puis les zones d'intervention (nom seul, anneau). */
 .places__inner {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
+.places__text .section__head,
 .places__text {
   display: grid;
   gap: var(--space-3);
 }
 
-.mali-map {
-  max-width: 20rem;
-  justify-self: center;
+.places__map {
   width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+}
+
+/* Légende : les trois formes de points, puis la source */
+.places__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.map-legend__mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--olive-600);
+}
+
+.map-legend__mark--siege {
+  background: var(--teal-600);
+}
+
+.map-legend__mark--zone {
+  border: 2.5px solid var(--olive-600);
+  background: var(--paper);
+}
+
+.places__legend .mali-map__caption {
+  text-align: left;
+}
+
+/* Actions documentées : lignes fines, le nom en tête */
+.places__lists {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.places .place-list {
+  gap: 0;
+}
+
+.places .place {
+  padding: var(--space-4) 0;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+}
+
+.places .place:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.places .place__name {
+  margin-bottom: var(--space-1);
+}
+
+.places .place__items {
+  padding-left: calc(0.7rem + var(--space-2));
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* Survol ou focus : le nom du lieu passe en couleur, son point s'allume sur la carte */
+.places .place:hover .place__name,
+.places .place:focus-within .place__name {
+  color: var(--teal-700);
+}
+
+/* Zones d'intervention : pastilles avec l'anneau de la carte */
+.places__zones {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.places__zones[hidden] {
+  display: none;
+}
+
+.places__zones-title {
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+.zone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--teal-900);
+  cursor: default;
+  transition: border-color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out);
+}
+
+.zone-chip:hover {
+  border-color: var(--olive-600);
+  background: var(--olive-50);
+}
+
+.zone-chip__ring {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2.5px solid var(--olive-600);
+  border-radius: 50%;
 }
 
 @media (min-width: 56rem) {
   .places__inner {
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     grid-template-areas:
-      "text map"
-      "list map";
+      "text  map"
+      "lists map";
     grid-template-rows: auto 1fr;
-    column-gap: var(--space-9);
+    column-gap: var(--space-8);
     row-gap: var(--space-6);
     align-items: start;
   }
 
   .places__text { grid-area: text; }
-  .place-list { grid-area: list; }
+  .places__lists { grid-area: lists; }
 
-  .mali-map {
+  .places__map {
     grid-area: map;
     align-self: center;
-    max-width: 34rem;
+    max-width: 38rem;
   }
 }
 
@@ -1075,118 +1211,200 @@
 
 }
 
-/* ---- 5. Confiance : la vision et les valeurs, une pause sombre ----
-   Seule bande sarcelle foncé au milieu de la page : elle casse le rythme
-   des sections claires. Aucune animation (le silence), sauf le geste des trois points. */
+/* ---- 5. Confiance : la vision et les valeurs ----
+   Bande olive très clair entre deux sections blanches (le sarcelle clair
+   est déjà pris par les vagues voisines). Trois temps lus
+   de gauche à droite : un visage du terrain, la phrase, les valeurs. */
 .vision {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(4rem, 2.8rem + 6vw, 8rem);
-  background: var(--teal-900);
-  color: var(--color-on-dark);
+  padding-block: clamp(4rem, 2.8rem + 6vw, 7.5rem);
+  background: var(--olive-50);
 }
 
-/* Trame de points discrète, qui s'efface vers la gauche pour laisser respirer le texte */
+/* Trame de points (un point = une personne), qui s'efface vers le centre */
 .vision::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(rgb(153 194 194 / 0.16) 1.6px, transparent 2px);
+  background-image: radial-gradient(var(--olive-100) 1.6px, transparent 2px);
   background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 75%);
-  mask-image: linear-gradient(100deg, transparent 20%, #000 75%);
+  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 0% 100%, #000, transparent);
+  mask-image: radial-gradient(ellipse 45% 60% at 0% 100%, #000, transparent);
 }
 
 .vision__inner {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+/* La photo en arche (une porte ouverte sur l'avenir), doublée d'un contour
+   olive décalé. Forme volontairement différente de l'ovale des domaines. */
+.vision__photo {
+  position: relative;
+  justify-self: center;
+  width: min(64vw, 17rem);
+  margin: 0;
+}
+
+.vision__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--olive-300);
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  transform: translate(12px, 12px);
+}
+
+.vision__photo picture,
+.vision__photo img {
+  display: block;
+  width: 100%;
+}
+
+.vision__photo img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  object-position: 70% 30%;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
 }
 
 .vision__main {
   display: grid;
   gap: var(--space-5);
-  max-width: 48rem;
+  max-width: 38rem;
 }
 
 .vision__label {
   font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--teal-300);
+  color: var(--teal-600);
 }
 
-/* Les trois points de la signature, en clair sur fond sombre */
-.vision__label.gather-title::before {
-  background: var(--olive-300);
-  box-shadow: -14px 0 0 var(--teal-300), 14px 0 0 var(--teal-300);
-}
-
-.js .vision__label.gather-title:not(.is-in)::before {
-  box-shadow: -48px 0 0 var(--teal-300), 48px 0 0 var(--teal-300);
+.vision__quote {
+  margin: 0;
 }
 
 .vision__quote p {
   max-width: none;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.5rem, 1.05rem + 2.1vw, 2.6rem);
-  line-height: 1.25;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 1.9rem);
+  line-height: 1.28;
   letter-spacing: -0.02em;
-  color: var(--color-on-dark);
+  color: var(--teal-800);
   text-wrap: balance;
+}
+
+/* Filet court olive sous la phrase */
+.vision__quote::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--olive-600);
 }
 
 .vision__values {
   display: grid;
   gap: var(--space-4);
   align-content: start;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
 }
 
 .vision__values-title {
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-lg);
+  font-weight: 700;
   letter-spacing: 0;
-  color: var(--teal-300);
+  color: var(--teal-800);
 }
 
 .values {
   display: grid;
-  gap: 0;
+  gap: var(--space-1);
 }
 
 .values li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-3);
-  padding-block: var(--space-3);
-  border-top: 1px solid rgb(255 255 255 / 0.12);
-  font-family: var(--font-display);
-  font-weight: 500;
+  padding-block: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 600;
   line-height: var(--leading-snug);
-  color: var(--color-on-dark);
+  color: var(--ink);
 }
 
-.values li:last-child {
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+.values li + li {
+  border-top: 1px solid var(--line);
 }
 
-.values li::before {
-  content: "";
+.values__icon {
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  background: var(--olive-300);
-  transform: translateY(-0.1em);
+  background: var(--teal-50);
+  color: var(--teal-600);
+}
+
+.values__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .vision__inner {
+    grid-template-columns: 14rem 1fr;
+    gap: var(--space-7) var(--space-8);
+  }
+
+  .vision__photo {
+    width: 100%;
+  }
+
+  .vision__values {
+    grid-column: 1 / -1;
+  }
+
+  .values {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-6);
+  }
+
+  .values li + li {
+    border-top: 0;
+  }
 }
 
 @media (min-width: 64rem) {
   .vision__inner {
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 14rem minmax(0, 1fr) 20rem;
+    gap: var(--space-8);
+  }
+
+  .vision__photo {
+    width: 100%;
+  }
+}
+
+@media (min-width: 80rem) {
+  .vision__inner {
+    grid-template-columns: 16rem minmax(0, 1fr) 21rem;
     gap: var(--space-9);
-    align-items: center;
   }
 }
 

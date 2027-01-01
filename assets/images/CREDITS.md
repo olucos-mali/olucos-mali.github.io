@@ -73,3 +73,5 @@ Sans logo trouvé : TS COM, ETS OKK, Les CANDACES (aucune page identifiable en l
 | `carte-mali-points.svg` | Contour du Mali tiré de Natural Earth (via [github.com/johan/world.geo.json](https://github.com/johan/world.geo.json)), converti en trame de points | Domaine public |
 
 Les lieux affichés sur la carte (`data/lieux.json`) sont uniquement ceux cités dans le catalogue de l'ONG. Les coordonnées sont celles des villes (approximation) ; Bla et Touna partagent un seul point.
+
+**Usage ajouté (1er janv. 2027)** : `agriboost-attestation-*` (jeune formée adulte recevant son attestation AGRI-BOOST, cérémonie publique publiée par l'ONG) illustre aussi la section « Notre vision » de l'accueil, en cadre arche. La photo d'enfant de la maquette n'a pas été reprise : elle ne vient pas d'Olucos et l'enfant y est identifiable.

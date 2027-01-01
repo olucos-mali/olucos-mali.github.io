@@ -8,7 +8,7 @@ import { initMarquee } from '../components/marquee.js';
 import { projectFeature } from '../components/project-feature.js';
 import { projectIndex } from '../components/project-index.js';
 import { renderPartenaires } from '../components/partners.js';
-import { renderMap, renderPlaces, linkPlacesToMap, pauseMapWhenHidden } from '../components/mali-map.js';
+import { renderMap, renderPlaces, renderZones, linkPlacesToMap, pauseMapWhenHidden } from '../components/mali-map.js';
 import { initActionBar } from '../components/action-bar.js';
 import { initJoinDot } from '../components/join-dot.js';
 import { initHeroParallax, initCountUp } from '../components/home-motion.js';
@@ -44,18 +44,25 @@ const projetsPromise = getProjets();
 
 // ---- Lieux + carte ----
 const placesList = document.querySelector('[data-places]');
+const zonesList = document.querySelector('[data-zones]');
 const mapCanvas = document.querySelector('[data-map]');
 fillList(
   placesList,
   async () => {
     const [lieux, projets] = await Promise.all([getLieux(), projetsPromise.catch(() => [])]);
-    renderMap(mapCanvas, lieux);
+    renderMap(mapCanvas, lieux, { routes: true });
+    const zones = renderZones(lieux);
+    if (zonesList) {
+      zonesList.replaceChildren(...zones);
+      zonesList.closest('.places__zones').hidden = zones.length === 0;
+    }
     return renderPlaces(lieux, new Map(projets.map((p) => [p.slug, p])));
   },
   (nodes) => nodes,
   { empty: ['Nos lieux d\'intervention seront bientôt présentés.'], error: errorMessage('Nos projets', '/projets/') },
 ).then(() => {
   linkPlacesToMap(placesList, mapCanvas);
+  linkPlacesToMap(zonesList, mapCanvas);
   revealOnce([mapCanvas], { threshold: 0.4 });
   pauseMapWhenHidden(mapCanvas);
 });

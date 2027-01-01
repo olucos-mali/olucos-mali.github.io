@@ -221,6 +221,38 @@
       </div>
     </section>
 
+    <!-- ===================== ACTE 5 — CONFIANCE : la vision et les valeurs ===================== -->
+    <section class="vision" aria-labelledby="vision-title">
+      <div class="vision__inner container">
+        <figure class="vision__photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/images/photos/agriboost-attestation-600.avif 600w, /assets/images/photos/agriboost-attestation-960.avif 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 18rem, 70vw">
+            <source type="image/webp" srcset="/assets/images/photos/agriboost-attestation-600.webp 600w, /assets/images/photos/agriboost-attestation-960.webp 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 18rem, 70vw">
+            <img src="/assets/images/photos/agriboost-attestation-600.jpg" srcset="/assets/images/photos/agriboost-attestation-600.jpg 600w, /assets/images/photos/agriboost-attestation-960.jpg 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 18rem, 70vw" width="960" height="1024" loading="lazy" decoding="async" alt="Remise d'une attestation du projet AGRI-BOOST à une jeune formée, devant le kakémono du projet.">
+          </picture>
+        </figure>
+
+        <div class="vision__main">
+          <h2 id="vision-title" class="vision__label gather-title" data-reveal>Notre vision</h2>
+          <blockquote class="vision__quote">
+            <p>Un Mali où chaque individu, en particulier les femmes et les enfants, vit dans un environnement sûr, libéré des ravages de la drogue, de la criminalité et des violences.</p>
+          </blockquote>
+        </div>
+
+        <div class="vision__values">
+          <h3 class="vision__values-title">Nos valeurs</h3>
+          <ul class="values" role="list">
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-shield-check"/></svg></span>Courage collectif</li>
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-scale"/></svg></span>Respect des droits humains</li>
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-users"/></svg></span>Équité et inclusion</li>
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-heart"/></svg></span>Protection et bien-être des enfants et des femmes</li>
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-sprout"/></svg></span>Engagement pour un environnement sans drogues</li>
+              <li><span class="values__icon" aria-hidden="true"><svg><use href="/assets/images/icons.svg#i-handshake"/></svg></span>Solidarité et partenariat</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
         <!-- ===================== ACTE 4 — ACTION ===================== -->
     <section class="domains section" id="actions" aria-labelledby="domains-title">
       <svg class="domains__wave" viewBox="0 0 1100 540" fill="none" aria-hidden="true">
@@ -289,20 +321,28 @@
       <div class="places__inner container">
         <div class="places__text">
           <h2 id="places-title" class="gather-title" data-reveal>Où nous intervenons</h2>
-          <p class="section__intro">Nos projets se déroulent notamment à Bamako, à Ségou, à Bla et à Touna.</p>
+          <p class="section__intro">Depuis notre siège de Bamako, nos actions se déroulent à Ségou, à Mopti, à Bla et à Touna.</p>
         </div>
 
-        <figure class="mali-map">
+        <figure class="mali-map places__map">
           <div class="mali-map__canvas" data-map>
             <img src="/assets/images/carte-mali-points.svg" width="1583" height="1505" loading="lazy" decoding="async"
-                 alt="Carte du Mali dessinée en points, avec les lieux d'intervention de l'ONG : Bamako, Ségou, Bla et Touna, dans le sud du pays.">
+                 alt="Carte du Mali dessinée en points. Le siège d'Olucos Mali est à Bamako ; ses actions se déroulent à Ségou, à Bla et à Touna, dans le sud, et à Mopti, dans le centre.">
           </div>
-          <figcaption class="mali-map__caption">Carte indicative, d'après Natural Earth.</figcaption>
+          <figcaption class="places__legend">
+            <ul class="map-legend" role="list">
+              <li><span class="map-legend__mark map-legend__mark--siege" aria-hidden="true"></span>Siège</li>
+              <li><span class="map-legend__mark map-legend__mark--action" aria-hidden="true"></span>Actions menées</li>
+            </ul>
+            <span class="mali-map__caption">Carte indicative, d'après Natural Earth.</span>
+          </figcaption>
         </figure>
 
-        <ul class="place-list" role="list" data-places aria-busy="true">
-          <li>Chargement des lieux…</li>
-        </ul>
+        <div class="places__lists">
+          <ul class="place-list" role="list" data-places aria-busy="true">
+            <li>Chargement des lieux…</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -310,7 +350,7 @@
     <section class="projects section section--alt" aria-labelledby="projects-title">
       <div class="container">
         <div class="section__head">
-          <h2 id="projects-title" class="gather-title" data-reveal>Nos Programmes / Projets</h2>
+          <h2 id="projects-title" class="gather-title" data-reveal>Nos projets</h2>
         </div>
 
         <div class="projects__layout">
@@ -344,29 +384,6 @@
       </div>
     </section>
 
-    <!-- ===================== ACTE 5 — CONFIANCE : un moment de silence ===================== -->
-    <section class="vision on-dark" aria-labelledby="vision-title">
-      <div class="vision__inner container">
-        <div class="vision__main">
-          <h2 id="vision-title" class="vision__label gather-title" data-reveal>Notre vision</h2>
-          <blockquote class="vision__quote">
-            <p>Un Mali où chaque individu, en particulier les femmes et les enfants, vit dans un environnement sûr, libéré des ravages de la drogue, de la criminalité et des violences.</p>
-          </blockquote>
-        </div>
-
-        <div class="vision__values">
-          <h3 class="vision__values-title">Nos valeurs</h3>
-          <ul class="values" role="list">
-            <li>Courage collectif</li>
-            <li>Respect des droits humains</li>
-            <li>Équité et inclusion</li>
-            <li>Protection et bien-être des enfants et des femmes</li>
-            <li>Engagement pour un environnement sans drogues</li>
-            <li>Solidarité et partenariat</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
     <section class="partners section" aria-labelledby="partners-title">
       <div class="container">
