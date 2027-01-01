@@ -51,18 +51,6 @@ function featuredMedia({ name, widths, width, height, alt, caption, portrait }) 
   );
 }
 
-const corner = () => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'domain-card__corner');
-  svg.setAttribute('viewBox', '0 0 120 100');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M120 100H10C25 55 68 24 120 10V100Z');
-  path.setAttribute('fill', 'currentColor');
-  svg.append(path);
-  return svg;
-};
 
 /**
  * Domaines d'intervention (accueil) : le domaine phare en grande carte, les six autres en grille.
@@ -81,12 +69,10 @@ export function renderDomaines(list, projets = []) {
       ? `/projets/?domaine=${encodeURIComponent(d.slug)}`
       : `/contact/?sujet=${encodeURIComponent(d.title)}`;
     const link = el('a', { class: 'domain-card__link', href, 'aria-describedby': titleId },
-      el('span', { class: 'domain-card__link-text' }, n > 0 ? linkLabel(n) : 'Nous contacter'),
-      el('span', { class: 'domain-card__link-icon', 'aria-hidden': 'true' }, icon('arrow-right')));
+      el('span', { class: 'domain-card__link-text' }, n > 0 ? linkLabel(n) : 'Nous contacter'));
 
     return el('li', { class: featured ? 'domain-card domain-card--featured' : 'domain-card', id: `domaine-${d.slug}` },
       featured ? featuredMedia(FEATURED_PHOTO) : null,
-      featured ? corner() : null,
       el('span', { class: 'domain-card__icon' }, icon(d.icon)),
       el('div', { class: 'domain-card__body' },
         el('h3', { class: 'domain-card__title', id: titleId }, d.title),

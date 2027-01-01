@@ -10,7 +10,6 @@ export function projectIndex(projets, domainesById) {
     if (p.projectStatus === 'en-cours') meta += meta ? ', en cours' : 'En cours';
     return el('li', { class: 'pindex__item' },
       el('a', { class: 'pindex__link', href: `/projets/#${p.slug}` },
-        el('span', { class: 'pindex__icon' }, icon(first?.icon ?? 'sprout')),
         el('span', { class: 'pindex__text' },
           el('span', { class: 'pindex__title' }, p.title),
           meta ? el('span', { class: 'pindex__meta' }, meta) : null,

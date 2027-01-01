@@ -1212,7 +1212,7 @@ body.has-action-bar {
 
 .pindex__link {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--space-4);
   min-height: 72px;
@@ -1232,21 +1232,7 @@ body.has-action-bar {
   color: var(--teal-600);
 }
 
-.pindex__icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: var(--teal-50);
-  color: var(--teal-600);
-  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
-}
 
-.pindex__link:hover .pindex__icon {
-  background: var(--teal-600);
-  color: var(--paper);
-}
 
 .pindex__text {
   display: grid;

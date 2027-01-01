@@ -182,10 +182,6 @@
   justify-items: start;
 }
 
-.commitment__head .text-accent {
-  color: var(--olive-600);
-}
-
 .commitment__rule {
   display: block;
   width: 4rem;
@@ -390,17 +386,6 @@
   transition-delay: 240ms;
 }
 
-/* Vague décorative dans le coin, sous le contenu (reprise de la maquette, sarcelle très clair) */
-.stat__corner {
-  position: absolute;
-  inset: auto -0.5rem -0.5rem auto;
-  z-index: 0;
-  width: 7rem;
-  height: 6rem;
-  color: var(--teal-50);
-  pointer-events: none;
-}
-
 .stat__top {
   position: relative;
   z-index: 1;
@@ -466,24 +451,6 @@
   color: var(--ink);
 }
 
-.stat__link-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--teal-600);
-  color: #fff;
-  transition: background var(--duration-base) var(--ease-out),
-              transform var(--duration-base) var(--ease-out);
-}
-
-.stat__link-icon .icon {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .stat__link-text {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
@@ -495,10 +462,6 @@
   text-decoration-color: currentColor;
 }
 
-.stat__link:hover .stat__link-icon {
-  background: var(--teal-700);
-  transform: translateX(4px);
-}
 
 @media (min-width: 48rem) {
   .stats {
@@ -703,15 +666,6 @@
   overflow: hidden;
 }
 
-.domains__wave {
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: min(75%, 60rem);
-  height: auto;
-  color: var(--teal-50);
-  pointer-events: none;
-}
-
 .domains__head {
   position: relative;
   display: grid;
@@ -767,7 +721,7 @@
   transform: translateX(4px);
 }
 
-/* Photo dans un cadre organique, en miroir de celui de l'engagement */
+/* Photo en rectangle arrondi : l'ovale reste propre à la section engagement */
 .domains__photo-wrap {
   position: relative;
   isolation: isolate;
@@ -776,19 +730,7 @@
   margin-inline: auto;
 }
 
-.domains__dots {
-  position: absolute;
-  inset: 2.5rem -1.5rem auto auto;
-  z-index: -1;
-  width: 4rem;
-  height: 11rem;
-  opacity: 0.9;
-  background-image: radial-gradient(var(--olive-300) 2px, transparent 2.2px);
-  background-size: 14px 14px;
-  pointer-events: none;
-}
-
-/* ---- Diaporama dans le cadre organique ---- */
+/* ---- Diaporama ---- */
 .slideshow__frame {
   position: relative;
   isolation: isolate;
@@ -796,24 +738,13 @@
 
 .slideshow__frame,
 .slideshow__viewport {
-  border-radius: 55% 45% 58% 42% / 42% 48% 52% 58%;
-}
-
-/* Anneau sarcelle clair autour du cadre */
-.slideshow__frame::before {
-  content: "";
-  position: absolute;
-  inset: -0.75rem;
-  z-index: -1;
-  background: var(--teal-100);
-  border-radius: inherit;
+  border-radius: var(--radius-lg);
 }
 
 .slideshow__viewport {
   position: relative;
   overflow: hidden;
   height: 18rem;
-  border: 4px solid var(--paper);
   background: var(--teal-50);
   box-shadow: var(--shadow-raised);
 }
@@ -860,9 +791,8 @@
 }
 
 .slideshow__caption {
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
-  text-align: center;
   color: var(--color-text-muted);
 }
 
@@ -896,17 +826,7 @@
   box-shadow: var(--shadow-raised);
 }
 
-.domain-card__corner {
-  position: absolute;
-  inset: auto -0.5rem -0.5rem auto;
-  z-index: 0;
-  width: 6.5rem;
-  height: 5.5rem;
-  color: var(--teal-50);
-  pointer-events: none;
-}
-
-.domain-card > :not(.domain-card__corner) {
+.domain-card > * {
   position: relative;
   z-index: 1;
 }
@@ -991,31 +911,11 @@
   text-underline-offset: 4px;
 }
 
-.domain-card__link-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--teal-600);
-  color: var(--color-on-primary);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.domain-card__link-icon .icon {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .domain-card__link:hover .domain-card__link-text {
   color: var(--color-link-hover);
   text-decoration-color: currentColor;
 }
 
-.domain-card__link:hover .domain-card__link-icon {
-  transform: translateX(4px);
-}
 
 /* Survol ou focus du lien : la pastille du domaine s'allume */
 .domain-card:has(.domain-card__link:hover, .domain-card__link:focus-visible) .domain-card__icon {
@@ -1058,9 +958,6 @@
   font-size: var(--text-base);
 }
 
-.domain-card--featured .domain-card__corner {
-  color: var(--teal-900);
-}
 
 .domain-card--featured .domain-card__icon {
   background: color-mix(in srgb, var(--paper) 14%, transparent);
@@ -1084,10 +981,6 @@
   color: var(--color-on-primary);
 }
 
-.domain-card--featured .domain-card__link-icon {
-  background: var(--paper);
-  color: var(--teal-800);
-}
 
 .domain-card--featured .domain-card__link:focus-visible {
   outline-color: var(--paper);
@@ -1110,14 +1003,7 @@
     margin-inline: 0 auto;
   }
 
-  .domains__wave {
-    inset: 0 auto auto 0;
-    transform: scaleX(-1);
-  }
 
-  .domains__dots {
-    inset: 2.5rem auto auto -1.5rem;
-  }
 
   .slideshow__viewport {
     height: 20rem;
@@ -1196,9 +1082,6 @@
     color: var(--ink-muted);
   }
 
-  .domain-card--featured .domain-card__corner {
-    display: none;
-  }
 
   /* Tout le bloc texte se cale en bas, sur le dégradé */
   .domain-card--featured .domain-card__icon {
@@ -1699,6 +1582,11 @@
   color: var(--color-text-muted);
 }
 
+/* Lieux et projets partagent le même fond : un seul espacement entre les deux */
+.places + .projects {
+  padding-top: var(--space-6);
+}
+
 /* ---- Actualités : une à la une, les autres en lignes (mise en page de journal) ---- */
 .news-layout {
   display: grid;
@@ -1792,9 +1680,18 @@
 
 @media (min-width: 64rem) {
   .news-layout {
-    grid-template-columns: 1.35fr 1fr;
+    gap: var(--space-7);
+  }
+
+  .news-lead {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: var(--space-8);
-    align-items: start;
+    align-items: center;
+  }
+
+  .news-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
   }
 }
 
